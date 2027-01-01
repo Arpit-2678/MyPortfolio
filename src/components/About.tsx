@@ -26,14 +26,14 @@ const About = () => {
         <div className="grid gap-6 lg:grid-cols-[1.1fr_.9fr]">
           <Card className="glass-card rounded-3xl p-8 sm:p-10">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">How I work</p>
-            <div className="mt-7 space-y-5 text-base leading-8 text-slate-600">
+            <div className="mt-7 space-y-5 text-base leading-8 text-slate-300">
               <p>
-                At <span className="font-semibold text-slate-900">Ajaib</span>, I work on iOS experiences
+                At <span className="font-semibold text-slate-100">Ajaib</span>, I work on iOS experiences
                 for a multi-asset investment platform, including shared navigation, investment flows,
                 SwiftUI/TCA adoption and real-time product infrastructure.
               </p>
               <p>
-                Previously at <span className="font-semibold text-slate-900">Bobble AI</span>, I worked
+                Previously at <span className="font-semibold text-slate-100">Bobble AI</span>, I worked
                 across consumer iOS products and an enterprise keyboard SDK, with a focus on stability,
                 on-device ML and developer integration workflows.
               </p>
@@ -45,7 +45,7 @@ const About = () => {
 
             <div className="mt-8 flex flex-wrap gap-2">
               {["Swift", "SwiftUI", "UIKit", "TCA", "RxSwift", "Swift Concurrency", "WebSockets", "Core ML", "SPM"].map((skill) => (
-                <Badge key={skill} variant="secondary" className="rounded-full border-0 bg-slate-100 px-3 py-1 text-slate-600">
+                <Badge key={skill} variant="secondary" className="rounded-full border-0 bg-slate-900/70/5 px-3 py-1 text-slate-300">
                   {skill}
                 </Badge>
               ))}
@@ -56,11 +56,11 @@ const About = () => {
             {highlights.map(({ icon: Icon, title, text }) => (
               <Card key={title} className="glass-card rounded-2xl p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
                 <div className="flex gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-900/70/5 text-slate-300">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-slate-900">{title}</h3>
+                    <h3 className="font-semibold text-slate-100">{title}</h3>
                     <p className="mt-1.5 text-sm leading-6 text-slate-500">{text}</p>
                   </div>
                 </div>
