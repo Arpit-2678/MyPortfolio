@@ -4,67 +4,64 @@ import { Code2, Gauge, Radio, Boxes } from "lucide-react";
 
 const About = () => {
   const highlights = [
-    { icon: Code2, title: "Modern iOS", text: "Swift, SwiftUI, UIKit and pragmatic migration of legacy codebases." },
-    { icon: Boxes, title: "Architecture", text: "TCA, RxTCA, MVVM, Clean Architecture and modular product design." },
-    { icon: Radio, title: "Real-time", text: "WebSockets, Centrifugo and reactive data flows for live experiences." },
-    { icon: Gauge, title: "Performance", text: "Crash reduction, concurrency, rendering and production observability." },
+    { icon: Code2, title: "Native iOS development", text: "Swift, SwiftUI, UIKit and pragmatic modernization of established codebases." },
+    { icon: Boxes, title: "Architecture & consulting", text: "TCA, RxSwift, MVVM, modularization and clear boundaries for evolving products." },
+    { icon: Radio, title: "Real-time experiences", text: "WebSockets, Centrifugo and reactive data flows for reliable live product features." },
+    { icon: Gauge, title: "Performance & reliability", text: "Crash reduction, memory-aware engineering, observability and release quality." },
   ];
 
   return (
     <section id="about" className="section-shell">
       <div className="section-container">
         <div className="section-heading">
-          <Badge variant="outline" className="section-eyebrow">About me</Badge>
-          <h2 className="section-title">I care about the details users don't have to think about.</h2>
+          <Badge variant="outline" className="section-eyebrow">About</Badge>
+          <h2 className="section-title">Complex engineering. Clear product experiences.</h2>
           <p className="section-copy">
-            I'm a Senior iOS Developer building production fintech and consumer products.
-            My work sits at the intersection of product engineering, architecture, and performance:
-            making complex systems feel simple on a small screen.
+            I'm a Senior iOS Engineer working across fintech and consumer products.
+            I combine hands-on development with architectural thinking to help teams ship
+            maintainable software that performs well in the real world.
           </p>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_.9fr]">
-          <Card className="glass-card p-8 sm:p-10">
-            <div className="mb-8 flex items-center gap-3">
-              <div className="h-2 w-2 rounded-full bg-primary shadow-[0_0_14px_hsl(var(--primary))]" />
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Engineering philosophy</span>
-            </div>
-            <div className="space-y-6 text-muted-foreground leading-8">
+        <div className="grid gap-6 lg:grid-cols-[1.1fr_.9fr]">
+          <Card className="glass-card rounded-3xl p-8 sm:p-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">How I work</p>
+            <div className="mt-7 space-y-5 text-base leading-8 text-slate-600">
               <p>
-                At <span className="font-medium text-foreground">Ajaib</span>, I work on iOS experiences across
-                trading and investment products, including shared navigation, multi-asset buying flows,
-                SwiftUI/TCA migrations, and real-time infrastructure.
+                At <span className="font-semibold text-slate-900">Ajaib</span>, I work on iOS experiences
+                for a multi-asset investment platform, including shared navigation, investment flows,
+                SwiftUI/TCA adoption and real-time product infrastructure.
               </p>
               <p>
-                Previously at <span className="font-medium text-foreground">Bobble AI</span>, I worked on
-                consumer iOS products and an enterprise keyboard SDK, while improving stability,
-                retention, and developer integration workflows.
+                Previously at <span className="font-semibold text-slate-900">Bobble AI</span>, I worked
+                across consumer iOS products and an enterprise keyboard SDK, with a focus on stability,
+                on-device ML and developer integration workflows.
               </p>
               <p>
-                I enjoy taking ambiguous product problems, turning them into clear technical boundaries,
-                and shipping solutions that remain maintainable after the launch.
+                Whether joining an existing team or advising on a technical direction, I value clear
+                communication, thoughtful trade-offs and code that the next engineer can confidently own.
               </p>
             </div>
 
             <div className="mt-8 flex flex-wrap gap-2">
-              {["Swift", "SwiftUI", "UIKit", "TCA", "Swift Concurrency", "WebSockets", "Core ML", "SPM"].map((skill) => (
-                <Badge key={skill} variant="secondary" className="rounded-full border-primary/15 bg-primary/5 px-3 py-1 text-primary">
+              {["Swift", "SwiftUI", "UIKit", "TCA", "RxSwift", "Swift Concurrency", "WebSockets", "Core ML", "SPM"].map((skill) => (
+                <Badge key={skill} variant="secondary" className="rounded-full border-0 bg-slate-100 px-3 py-1 text-slate-600">
                   {skill}
                 </Badge>
               ))}
             </div>
           </Card>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
             {highlights.map(({ icon: Icon, title, text }) => (
-              <Card key={title} className="glass-card group p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-glow">
+              <Card key={title} className="glass-card rounded-2xl p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
                 <div className="flex gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-primary/15 bg-primary/10 text-primary">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-foreground">{title}</h3>
-                    <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{text}</p>
+                    <h3 className="font-semibold text-slate-900">{title}</h3>
+                    <p className="mt-1.5 text-sm leading-6 text-slate-500">{text}</p>
                   </div>
                 </div>
               </Card>
