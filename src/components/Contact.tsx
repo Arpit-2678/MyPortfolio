@@ -39,7 +39,7 @@ const Contact = () => {
                 </h3>
                 <p className="mt-3 max-w-2xl leading-7 text-slate-600">
                   Open to remote part-time contracts and consulting engagements worldwide.
-                  Available for 20+ hours per week, for project-based or ongoing collaboration.
+                  Available for 20+ hours per week, for project-based or ongoing collaboration. Target rate: $20–30/hour, depending on scope.
                 </p>
               </div>
 
