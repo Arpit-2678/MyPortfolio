@@ -20,7 +20,7 @@ const roles = [
   {
     company: "Bobble AI",
     position: "iOS Developer",
-    duration: "Mar 2022 — Sep 2025",
+    duration: "2023 — Sep 2025",
     location: "Gurugram, India",
     description: "Worked across consumer iOS products and enterprise SDKs, with ownership spanning architecture, performance, ML, and custom keyboard technology.",
     achievements: [
