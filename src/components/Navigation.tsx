@@ -1,61 +1,88 @@
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Download, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const NAV_ITEMS = [
+  { label: "Work", href: "#work" },
+  { label: "Services", href: "#services" },
+  { label: "Approach", href: "#approach" },
+  { label: "Experience", href: "#experience" },
+];
 
 const Navigation = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navItems = ["About", "Skills", "Experience", "Projects", "Contact"];
-
-  const scrollTo = (name: string) => {
-    document.getElementById(name.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
-    setIsOpen(false);
-  };
+  const close = () => setOpen(false);
 
   return (
-    <nav className={"fixed left-1/2 top-3 z-50 w-[calc(100%-1.5rem)] max-w-5xl -translate-x-1/2 rounded-2xl border px-2 transition-all duration-300 " + (scrolled ? "border-white/10 bg-background/75 shadow-2xl backdrop-blur-2xl" : "border-transparent bg-transparent")}>
-      <div className="flex h-12 items-center justify-between">
-        <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.06] text-sm font-semibold text-foreground transition-transform hover:scale-105">
-          AD
-        </button>
+    <header className="fixed inset-x-0 top-3 z-50 px-3">
+      <nav
+        aria-label="Main"
+        className={cn(
+          "mx-auto max-w-5xl rounded-[1.6rem] border px-3 transition-[background-color,border-color,box-shadow] duration-300",
+          scrolled || open ? "glass border-white/10" : "border-transparent bg-transparent",
+        )}
+      >
+        <div className="flex h-14 items-center justify-between">
+          <a href="#top" onClick={close} className="flex items-center gap-2.5 rounded-full pl-1 pr-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary-glow text-xs font-semibold text-white">
+              AD
+            </span>
+            <span className="text-sm font-semibold text-slate-100">Arpit Dwivedi</span>
+          </a>
 
-        <div className="hidden items-center gap-1 md:flex">
-          {navItems.map((item) => (
-            <button key={item} onClick={() => scrollTo(item)} className="rounded-xl px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-white/[0.05] hover:text-foreground">
-              {item}
+          <ul className="hidden items-center gap-1 md:flex">
+            {NAV_ITEMS.map(({ label, href }) => (
+              <li key={href}>
+                <a href={href} className="rounded-full px-3.5 py-2 text-sm text-slate-400 transition-colors hover:text-white">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex items-center gap-2">
+            <a
+              href="#contact"
+              onClick={close}
+              className="btn-primary hidden rounded-full px-4 py-2 text-sm font-semibold text-white sm:inline-flex"
+            >
+              Let's talk
+            </a>
+            <button
+              type="button"
+              onClick={() => setOpen((value) => !value)}
+              className="flex h-10 w-10 items-center justify-center rounded-full text-slate-300 hover:text-white md:hidden"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
-          ))}
+          </div>
         </div>
 
-        <Button variant="outline" size="sm" onClick={() => window.open(`${import.meta.env.BASE_URL}resume.pdf`, "_blank")} className="hidden rounded-full border-white/10 bg-white/[0.03] md:flex">
-          <Download className="mr-2 h-4 w-4" /> Resume
-        </Button>
-
-        <Button variant="ghost" size="icon" onClick={() => setIsOpen(!isOpen)} className="rounded-xl md:hidden" aria-label="Toggle menu">
-          {isOpen ? <X /> : <Menu />}
-        </Button>
-      </div>
-
-      {isOpen && (
-        <div className="border-t border-white/10 px-2 pb-2 pt-2 md:hidden">
-          {navItems.map((item) => (
-            <button key={item} onClick={() => scrollTo(item)} className="block w-full rounded-xl px-3 py-2.5 text-left text-sm text-muted-foreground hover:bg-white/[0.05] hover:text-foreground">
-              {item}
-            </button>
-          ))}
-          <Button variant="outline" size="sm" onClick={() => window.open(`${import.meta.env.BASE_URL}resume.pdf`, "_blank")} className="mt-1 w-full rounded-xl">
-            <Download className="mr-2 h-4 w-4" /> Resume
-          </Button>
-        </div>
-      )}
-    </nav>
+        {open && (
+          <ul id="mobile-menu" className="border-t border-white/10 px-1 pb-3 pt-2 md:hidden">
+            {[...NAV_ITEMS, { label: "Contact", href: "#contact" }].map(({ label, href }) => (
+              <li key={href}>
+                <a href={href} onClick={close} className="block rounded-xl px-3 py-3 text-[15px] text-slate-200 hover:bg-white/5">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </nav>
+    </header>
   );
 };
 

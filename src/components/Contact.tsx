@@ -1,58 +1,87 @@
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Mail, Github, Linkedin, ArrowUpRight, Copy, Check } from "lucide-react";
 import { useState } from "react";
-
-const EMAIL = "arpitdwivedi2611@gmail.com";
+import { Check, Copy } from "lucide-react";
+import { CONTACT, PROFILE, mailtoHref } from "@/content/site";
+import Reveal from "@/components/Reveal";
 
 const Contact = () => {
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {
-    await navigator.clipboard?.writeText(EMAIL);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = mailtoHref();
+    }
   };
 
   return (
-    <section id="contact" className="section-shell">
+    <section id="contact" aria-labelledby="contact-title" className="section-shell">
       <div className="section-container">
-        <div className="mx-auto max-w-4xl text-center">
-          <Badge variant="outline" className="section-eyebrow">Contact</Badge>
-          <h2 className="mt-5 text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">Have an iOS problem worth solving?</h2>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-            If you need a senior engineer for a production iOS app, architecture work,
-            performance improvements, or a new feature from zero to shipped, let's talk.
-          </p>
+        <Reveal className="glass relative overflow-hidden rounded-[2rem] px-6 py-12 sm:px-12 sm:py-16 lg:px-16">
+          <div className="ambient opacity-80" />
+          <div className="relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+            <div>
+              <h2 id="contact-title" className="section-title">{CONTACT.headline}</h2>
+              <p className="section-copy text-slate-300">{CONTACT.sub}</p>
 
-          <Card className="glass-card mt-10 overflow-hidden p-2 text-left">
-            <div className="rounded-[1.35rem] bg-gradient-to-br from-primary/10 via-transparent to-accent/10 p-7 sm:p-10">
-              <div className="flex flex-col gap-7 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="text-sm text-muted-foreground">Email</p>
-                  <a href={"mailto:" + EMAIL} className="mt-1 block break-all text-xl font-semibold text-foreground transition-colors hover:text-primary sm:text-2xl">{EMAIL}</a>
-                  <p className="mt-2 text-sm text-muted-foreground">Typically best for project or collaboration enquiries.</p>
-                </div>
-                <Button variant="outline" size="icon" onClick={copyEmail} aria-label="Copy email" className="h-11 w-11 shrink-0 rounded-full">
-                  {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
-                </Button>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <a href={mailtoHref()} className="btn-primary rounded-full px-6 py-3 text-sm font-semibold text-white transition-transform duration-300 hover:-translate-y-0.5">
+                  Email me
+                </a>
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-white/12 bg-white/[0.03] px-6 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-white/25 hover:bg-white/[0.06]"
+                >
+                  Message on LinkedIn
+                </a>
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button asChild variant="hero" className="rounded-full">
-                  <a href={"mailto:" + EMAIL}><Mail className="mr-2 h-4 w-4" />Start a conversation</a>
-                </Button>
-                <Button asChild variant="outline" className="rounded-full">
-                  <a href="https://www.linkedin.com/in/arpit-dwivedi2678/" target="_blank" rel="noopener noreferrer"><Linkedin className="mr-2 h-4 w-4" />LinkedIn <ArrowUpRight className="ml-1 h-4 w-4" /></a>
-                </Button>
-                <Button asChild variant="outline" className="rounded-full">
-                  <a href="https://github.com/Arpit-2678" target="_blank" rel="noopener noreferrer"><Github className="mr-2 h-4 w-4" />GitHub <ArrowUpRight className="ml-1 h-4 w-4" /></a>
-                </Button>
+              <div className="mt-8 flex items-center gap-3">
+                <a href={mailtoHref()} className="break-all text-lg font-medium text-slate-100 underline-offset-4 hover:underline sm:text-xl">
+                  {PROFILE.email}
+                </a>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 text-slate-300 transition-colors hover:border-white/25 hover:text-white"
+                  aria-label="Copy email address"
+                >
+                  {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
+                </button>
+                <span role="status" aria-live="polite" className="text-sm text-emerald-400">
+                  {copied ? "Copied" : ""}
+                </span>
               </div>
             </div>
-          </Card>
-        </div>
+
+            <div className="space-y-8">
+              <dl className="space-y-5">
+                {CONTACT.facts.map(({ label, detail }) => (
+                  <div key={label} className="border-b border-white/10 pb-5 last:border-0 last:pb-0">
+                    <dt className="font-semibold text-slate-100">{label}</dt>
+                    <dd className="mt-1 text-sm leading-6 text-slate-400">{detail}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+                <p className="text-sm font-semibold text-slate-200">Helpful to include in your first message</p>
+                <ul className="mt-3 space-y-2">
+                  {CONTACT.ask.map((item) => (
+                    <li key={item} className="flex gap-3 text-sm leading-6 text-slate-400">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
