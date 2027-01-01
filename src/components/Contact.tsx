@@ -1,91 +1,87 @@
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Mail, Github, Linkedin, ArrowUpRight, Copy, Check, Clock3, Globe2, BriefcaseBusiness } from "lucide-react";
 import { useState } from "react";
-
-const EMAIL = "arpitdwivedi2611@gmail.com";
+import { Check, Copy } from "lucide-react";
+import { CONTACT, PROFILE, mailtoHref } from "@/content/site";
+import Reveal from "@/components/Reveal";
 
 const Contact = () => {
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard?.writeText(EMAIL);
+      await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.location.href = "mailto:" + EMAIL;
+      window.location.href = mailtoHref();
     }
   };
 
   return (
-    <section id="contact" className="section-shell bg-slate-950/45">
+    <section id="contact" aria-labelledby="contact-title" className="section-shell">
       <div className="section-container">
-        <div className="mx-auto max-w-4xl text-center">
-          <Badge variant="outline" className="section-eyebrow">Contact</Badge>
-          <h2 className="mt-5 text-4xl font-semibold tracking-[-0.05em] text-slate-50 sm:text-6xl">Have an iOS challenge to solve?</h2>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            Bring me in to build a feature, strengthen an existing iOS codebase,
-            work through an architecture decision or improve production reliability.
-          </p>
+        <Reveal className="glass relative overflow-hidden rounded-[2rem] px-6 py-12 sm:px-12 sm:py-16 lg:px-16">
+          <div className="ambient opacity-80" />
+          <div className="relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+            <div>
+              <h2 id="contact-title" className="section-title">{CONTACT.headline}</h2>
+              <p className="section-copy text-slate-300">{CONTACT.sub}</p>
 
-          <Card className="glass-card mt-10 rounded-3xl p-7 text-left sm:p-10">
-            <div className="flex flex-col gap-8">
-              <div>
-                <p className="text-sm font-medium text-slate-500">Remote engagement enquiries</p>
-                <h3 className="mt-2 text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
-                  Independent iOS contracting & consulting
-                </h3>
-                <p className="mt-3 max-w-2xl leading-7 text-slate-300">
-                  Open to remote part-time contracts and consulting engagements worldwide.
-                  Available for 20+ hours per week, for project-based or ongoing collaboration. Target rate: $20–30/hour, depending on scope.
-                </p>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <a href={mailtoHref()} className="btn-primary rounded-full px-6 py-3 text-sm font-semibold text-white transition-transform duration-300 hover:-translate-y-0.5">
+                  Email me
+                </a>
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-white/12 bg-white/[0.03] px-6 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-white/25 hover:bg-white/[0.06]"
+                >
+                  Message on LinkedIn
+                </a>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-2xl bg-slate-900/60 p-4">
-                  <Globe2 className="h-5 w-5 text-primary" />
-                  <p className="mt-3 text-sm font-semibold text-slate-100">Worldwide</p>
-                  <p className="mt-1 text-xs text-slate-500">Remote collaboration</p>
-                </div>
-                <div className="rounded-2xl bg-slate-900/60 p-4">
-                  <Clock3 className="h-5 w-5 text-primary" />
-                  <p className="mt-3 text-sm font-semibold text-slate-100">20+ hours / week</p>
-                  <p className="mt-1 text-xs text-slate-500">Part-time engagements</p>
-                </div>
-                <div className="rounded-2xl bg-slate-900/60 p-4">
-                  <BriefcaseBusiness className="h-5 w-5 text-primary" />
-                  <p className="mt-3 text-sm font-semibold text-slate-100">Flexible scope</p>
-                  <p className="mt-1 text-xs text-slate-500">Projects or ongoing work</p>
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="text-sm text-slate-500">Email</p>
-                  <a href={"mailto:" + EMAIL} className="mt-1 block break-all text-xl font-semibold text-slate-50 transition-colors hover:text-primary sm:text-2xl">{EMAIL}</a>
-                  <p className="mt-2 text-sm text-slate-500">Share a little about your product, team and iOS needs.</p>
-                </div>
-                <Button variant="outline" size="icon" onClick={copyEmail} aria-label="Copy email" className="h-11 w-11 shrink-0 rounded-full border-white/15 bg-slate-900/70 text-slate-300">
-                  {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
-                </Button>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
-                <Button asChild className="rounded-full px-5">
-                  <a href={"mailto:" + EMAIL}><Mail className="mr-2 h-4 w-4" />Start a conversation</a>
-                </Button>
-                <Button asChild variant="outline" className="rounded-full border-white/15 bg-slate-900/70 text-slate-200 hover:bg-slate-900/60">
-                  <a href="https://www.linkedin.com/in/arpit-dwivedi2678/" target="_blank" rel="noopener noreferrer"><Linkedin className="mr-2 h-4 w-4" />LinkedIn <ArrowUpRight className="ml-1 h-4 w-4" /></a>
-                </Button>
-                <Button asChild variant="outline" className="rounded-full border-white/15 bg-slate-900/70 text-slate-200 hover:bg-slate-900/60">
-                  <a href="https://github.com/Arpit-2678" target="_blank" rel="noopener noreferrer"><Github className="mr-2 h-4 w-4" />GitHub <ArrowUpRight className="ml-1 h-4 w-4" /></a>
-                </Button>
+              <div className="mt-8 flex items-center gap-3">
+                <a href={mailtoHref()} className="break-all text-lg font-medium text-slate-100 underline-offset-4 hover:underline sm:text-xl">
+                  {PROFILE.email}
+                </a>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 text-slate-300 transition-colors hover:border-white/25 hover:text-white"
+                  aria-label="Copy email address"
+                >
+                  {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
+                </button>
+                <span role="status" aria-live="polite" className="text-sm text-emerald-400">
+                  {copied ? "Copied" : ""}
+                </span>
               </div>
             </div>
-          </Card>
-        </div>
+
+            <div className="space-y-8">
+              <dl className="space-y-5">
+                {CONTACT.facts.map(({ label, detail }) => (
+                  <div key={label} className="border-b border-white/10 pb-5 last:border-0 last:pb-0">
+                    <dt className="font-semibold text-slate-100">{label}</dt>
+                    <dd className="mt-1 text-sm leading-6 text-slate-400">{detail}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+                <p className="text-sm font-semibold text-slate-200">Helpful to include in your first message</p>
+                <ul className="mt-3 space-y-2">
+                  {CONTACT.ask.map((item) => (
+                    <li key={item} className="flex gap-3 text-sm leading-6 text-slate-400">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
