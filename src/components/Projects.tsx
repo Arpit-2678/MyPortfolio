@@ -63,18 +63,18 @@ const Projects = () => (
         {projects.map((project) => {
           const Icon = project.icon;
           const content = (
-            <Card className="group h-full rounded-3xl border border-slate-200 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+            <Card className="group h-full rounded-3xl border border-white/10 bg-gradient-to-br from-slate-800/75 to-slate-950/85 p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
               <div className="flex items-start justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-700">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-900/70/5 text-slate-300">
                   <Icon className="h-5 w-5" />
                 </div>
-                <span className="font-mono text-xs text-slate-400">{project.number}</span>
+                <span className="font-mono text-xs text-slate-500">{project.number}</span>
               </div>
               <p className="mt-7 text-xs font-semibold uppercase tracking-[0.16em] text-primary">{project.subtitle}</p>
-              <h3 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950">{project.title}</h3>
-              <p className="mt-4 text-sm leading-7 text-slate-600">{project.description}</p>
+              <h3 className="mt-2 text-2xl font-semibold tracking-tight text-slate-50">{project.title}</h3>
+              <p className="mt-4 text-sm leading-7 text-slate-300">{project.description}</p>
               <div className="mt-6 flex flex-wrap gap-2">
-                {project.tags.map((tag) => <Badge key={tag} variant="secondary" className="rounded-full border-0 bg-slate-100 text-slate-600">{tag}</Badge>)}
+                {project.tags.map((tag) => <Badge key={tag} variant="secondary" className="rounded-full border-0 bg-slate-900/70/5 text-slate-300">{tag}</Badge>)}
               </div>
               {project.href && (
                 <span className="mt-6 inline-flex items-center text-sm font-medium text-primary">
@@ -89,7 +89,7 @@ const Projects = () => (
 
       <div className="mt-8 text-center">
         <p className="text-sm text-slate-500">More code and technical notes</p>
-        <Button asChild variant="outline" className="mt-4 rounded-full border-slate-300 bg-white text-slate-800 hover:bg-slate-50">
+        <Button asChild variant="outline" className="mt-4 rounded-full border-white/15 bg-slate-900/70 text-slate-200 hover:bg-slate-900/60">
           <a href="https://github.com/Arpit-2678" target="_blank" rel="noopener noreferrer">Explore GitHub <ArrowUpRight className="ml-2 h-4 w-4" /></a>
         </Button>
       </div>
