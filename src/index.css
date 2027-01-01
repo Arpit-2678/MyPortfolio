@@ -4,33 +4,33 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 221 83% 53%;
-    --primary-foreground: 0 0% 100%;
-    --primary-glow: 213 94% 68%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 43%;
-    --accent: 221 83% 53%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 221 83% 53%;
+    --background: 225 45% 6%;
+    --foreground: 210 40% 96%;
+    --card: 224 38% 10%;
+    --card-foreground: 210 40% 96%;
+    --popover: 224 38% 10%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 213 94% 68%;
+    --primary-foreground: 225 45% 6%;
+    --primary-glow: 263 83% 70%;
+    --secondary: 222 32% 14%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 222 32% 14%;
+    --muted-foreground: 215 20% 68%;
+    --accent: 213 94% 68%;
+    --accent-foreground: 225 45% 6%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 25% 20%;
+    --input: 220 25% 20%;
+    --ring: 213 94% 68%;
     --radius: 1.1rem;
     --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(210 40% 98%));
-    --gradient-hero: linear-gradient(180deg, hsl(210 40% 98%), hsl(0 0% 100%));
-    --shadow-primary: 0 12px 32px -18px hsl(var(--primary) / .35);
-    --shadow-card: 0 12px 36px -26px hsl(222 47% 11% / .22);
-    --shadow-glow: 0 12px 36px -20px hsl(var(--primary) / .2);
+    --gradient-card: linear-gradient(145deg, hsl(224 38% 12% / .92), hsl(225 45% 8% / .92));
+    --gradient-hero: radial-gradient(ellipse at 75% 25%, hsl(263 83% 55% / .18), transparent 38%), radial-gradient(ellipse at 18% 68%, hsl(213 94% 55% / .14), transparent 36%), linear-gradient(135deg, hsl(225 45% 7%), hsl(229 42% 10%) 55%, hsl(246 42% 9%));
+    --shadow-primary: 0 12px 36px -18px hsl(var(--primary) / .5);
+    --shadow-card: 0 20px 60px -32px hsl(230 70% 2% / .8);
+    --shadow-glow: 0 0 55px -20px hsl(var(--primary) / .32);
     --transition-smooth: all .25s ease;
     --transition-bounce: all .35s cubic-bezier(.2,.8,.2,1);
   }
@@ -39,21 +39,25 @@
   html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
   body {
     @apply bg-background text-foreground antialiased;
+    background-image: radial-gradient(ellipse at 50% -20%, hsl(226 70% 20% / .28), transparent 55%);
+    background-attachment: fixed;
     font-feature-settings: "ss01" on, "cv11" on;
   }
-  ::selection { background: hsl(var(--primary) / .16); color: hsl(var(--foreground)); }
+  ::selection { background: hsl(var(--primary) / .3); color: hsl(var(--foreground)); }
 }
 
 @layer components {
   .section-shell { @apply relative px-6 py-20 sm:py-24 lg:py-28; }
   .section-container { @apply mx-auto max-w-6xl; }
   .section-heading { @apply mx-auto mb-12 max-w-3xl text-center sm:mb-16; }
-  .section-eyebrow { @apply rounded-full border-border bg-secondary px-3 py-1 text-muted-foreground; }
-  .section-title { @apply mt-5 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-4xl lg:text-5xl; }
-  .section-copy { @apply mx-auto mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8; }
+  .section-eyebrow { @apply rounded-full border-white/10 bg-slate-900/70/5 px-3 py-1 text-slate-300; }
+  .section-title { @apply mt-5 text-3xl font-semibold tracking-[-0.045em] text-slate-50 sm:text-4xl lg:text-5xl; }
+  .section-copy { @apply mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-500 sm:text-lg sm:leading-8; }
   .glass-card {
-    @apply border border-border bg-card;
+    border: 1px solid hsl(220 35% 80% / .12);
+    background: linear-gradient(145deg, hsl(224 38% 13% / .82), hsl(225 45% 8% / .88));
     box-shadow: var(--shadow-card);
+    backdrop-filter: blur(18px);
   }
 }
 
