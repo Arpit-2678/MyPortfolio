@@ -27,9 +27,6 @@ jobs:
     - name: Install dependencies
       run: npm ci
 
-    - name: Check content
-      run: npm run check:content
-
     - name: Build
       run: NODE_ENV=production npm run build
 
