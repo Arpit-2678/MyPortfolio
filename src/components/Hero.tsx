@@ -10,7 +10,7 @@ const Hero = () => (
     <div className="ambient" />
     <div className="bg-grid" />
 
-    <div className="section-container relative grid items-center gap-16 lg:grid-cols-[1.25fr_0.75fr] lg:gap-10">
+    <div className="section-container relative grid items-center gap-16 md:grid-cols-[minmax(0,1fr)_auto] md:gap-10 lg:grid-cols-[1.25fr_0.75fr]">
       <div>
         <p className="rise-in text-sm font-medium text-slate-300" style={beat(0)}>
           {HERO.eyebrow}
@@ -18,7 +18,7 @@ const Hero = () => (
 
         <h1
           id="top-title"
-          className="rise-in text-gradient mt-6 max-w-3xl text-balance text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-[4.6rem]"
+          className="rise-in text-gradient mt-6 max-w-3xl text-balance text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl md:text-[3.25rem] lg:text-[4.6rem]"
           style={beat(1)}
         >
           {HERO.headline}
@@ -46,11 +46,11 @@ const Hero = () => (
           </span>
         </div>
 
-        <dl className="rise-in mt-14 grid max-w-3xl gap-6 border-t border-white/10 pt-8 sm:grid-cols-3" style={beat(4)}>
+        <dl className="rise-in mt-14 grid max-w-3xl gap-6 border-t md:gap-4 lg:gap-6 border-white/10 pt-8 sm:grid-cols-3" style={beat(4)}>
           {HERO.proof.map(({ value, label }) => (
             <div key={label} className="flex flex-col-reverse gap-1.5">
               <dt className="text-sm leading-6 text-slate-400">{label}</dt>
-              <dd className="tabular text-2xl font-semibold tracking-[-0.03em] text-slate-50 sm:text-[1.7rem]">{value}</dd>
+              <dd className="tabular text-2xl font-semibold tracking-[-0.03em] text-slate-50 sm:text-[1.7rem] md:text-xl lg:text-[1.7rem]">{value}</dd>
             </div>
           ))}
         </dl>
